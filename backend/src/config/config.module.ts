@@ -1,6 +1,7 @@
 import { Module, Global } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { configProvider } from './app.config.provider';
+import { loggerProvider } from '../loggers/logger.provider';
 
 @Global()
 @Module({
@@ -11,7 +12,7 @@ import { configProvider } from './app.config.provider';
       expandVariables: true,
     }),
   ],
-  providers: [configProvider],
-  exports: [configProvider],
+  providers: [configProvider, loggerProvider],
+  exports: [configProvider, loggerProvider],
 })
 export class ConfigCustomModule {}
