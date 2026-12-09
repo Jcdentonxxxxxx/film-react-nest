@@ -46,15 +46,15 @@ export class JsonLogger implements LoggerService {
   }
 
   error(message: any, ...optionalParams: any[]) {
-    console.error(this.formatMessage('error', message, optionalParams));
+    console.log(this.formatMessage('error', message, optionalParams));
   }
 
   warn(message: any, ...optionalParams: any[]) {
-    console.warn(this.formatMessage('warn', message, optionalParams));
+    console.log(this.formatMessage('warn', message, optionalParams));
   }
 
   debug?(message: any, ...optionalParams: any[]) {
-    console.debug(this.formatMessage('debug', message, optionalParams));
+    console.log(this.formatMessage('debug', message, optionalParams));
   }
 
   verbose?(message: any, ...optionalParams: any[]) {
@@ -62,6 +62,6 @@ export class JsonLogger implements LoggerService {
   }
 
   fatal?(message: any, ...optionalParams: any[]) {
-    console.error(this.formatMessage('fatal', message, optionalParams));
+    console.log(this.formatMessage('fatal', message, optionalParams));
   }
 }
