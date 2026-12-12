@@ -10,6 +10,6 @@ export function createLogger(logFormat: string): LoggerService {
     case 'tskv':
       return new TskvLogger();
     default:
-      return new DevLogger();
+      return new DevLogger('DevLogger');
   }
 }
