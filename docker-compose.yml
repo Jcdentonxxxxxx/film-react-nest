@@ -11,8 +11,12 @@ services:
     restart: unless-stopped
 
   frontend:
-    image: ghcr.io/Jcdentonxxxxxx/film-react-nest/frontend:latest
-    build: ./frontend
+    image: ghcr.io/jcdentonxxxxxx/film-react-nest/frontend:latest
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api/afisha
+        VITE_CDN_URL: /content/afisha
     expose:
       - "80"
     volumes:
@@ -20,7 +24,7 @@ services:
     restart: unless-stopped
 
   backend:
-    image: ghcr.io/Jcdentonxxxxxx/film-react-nest/backend:latest
+    image: ghcr.io/jcdentonxxxxxx/film-react-nest/backend:latest
     build: ./backend
     env_file:
       - .env
