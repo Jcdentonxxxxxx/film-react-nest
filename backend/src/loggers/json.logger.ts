@@ -2,12 +2,18 @@ import { LoggerService, Injectable } from '@nestjs/common';
 
 @Injectable()
 export class JsonLogger implements LoggerService {
-  private formatMessage(level: string, message: unknown, optionalParams: unknown[]) {
+  private formatMessage(
+    level: string,
+    message: unknown,
+    optionalParams: unknown[],
+  ) {
     let context: string | undefined;
     const params = [...optionalParams];
+    const lastParam = params[params.length - 1];
 
-    if (params.length > 0 && typeof params[params.length - 1] === 'string') {
-      context = params.pop();
+    if (params.length > 0 && typeof lastParam === 'string') {
+      context = lastParam;
+      params.pop();
     }
 
     const formattedMessage =
