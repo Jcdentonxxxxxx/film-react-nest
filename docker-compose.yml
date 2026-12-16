@@ -19,8 +19,6 @@ services:
         VITE_CDN_URL: /content/afisha
     expose:
       - "80"
-    volumes:
-      - frontend_dist:/app/dist:ro
     restart: unless-stopped
 
   backend:
@@ -47,7 +45,7 @@ services:
     env_file:
       - .env
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"
     volumes:
       - pgadmin_data:/var/lib/pgadmin
     depends_on:
@@ -55,6 +53,5 @@ services:
     restart: unless-stopped
 
 volumes:
-  frontend_dist:
   pgdata:
   pgadmin_data:
