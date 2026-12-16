@@ -7,6 +7,10 @@ export interface AppConfigDatabase {
   password: string;
 }
 
+export interface AppConfigLogger {
+  format: string;
+}
+
 export interface AppConfigServer {
   port: number;
 }
@@ -14,6 +18,7 @@ export interface AppConfigServer {
 export interface AppConfig {
   database: AppConfigDatabase;
   server: AppConfigServer;
+  logger: AppConfigLogger;
 }
 
 export function buildDatabaseConfig(
@@ -36,6 +41,9 @@ export function createAppConfig(configService: ConfigService): AppConfig {
     database: buildDatabaseConfig(configService),
     server: {
       port: Number(configService.get('PORT', 3000)),
+    },
+    logger: {
+      format: configService.get<string>('LOG_FORMAT', 'dev'),
     },
   };
 }

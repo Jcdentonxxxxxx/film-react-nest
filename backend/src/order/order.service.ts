@@ -4,7 +4,7 @@ import {
   BadRequestException,
   NotFoundException,
 } from '@nestjs/common';
-import { FilmsService } from 'src/films/films.service';
+import { FilmsService } from '../films/films.service';
 import { CreateOrderDTO } from './dto/order.dto';
 import { randomUUID } from 'crypto';
 
